@@ -188,3 +188,10 @@ img{max-width:100%;height:auto;display:block}
 .levha>i{display:contents}
 @media(max-width:600px){.muhur{left:auto;right:-12px;bottom:auto;top:-46px}.portre{margin-top:16px}}
 @media(min-width:601px){.is{grid-template-columns:230px 1fr}}
+/* başlık altı: şerit metre */
+.cv h2{border:0;padding-bottom:26px;margin-bottom:14px;background:
+ linear-gradient(var(--komur),var(--komur)) 0 100%/100% 2px no-repeat,
+ repeating-linear-gradient(90deg,var(--komur) 0 2px,transparent 2px 50px) 0 calc(100% - 2px)/100% 13px no-repeat,
+ repeating-linear-gradient(90deg,var(--komur) 0 1px,transparent 1px 10px) 0 calc(100% - 2px)/100% 7px no-repeat,
+ linear-gradient(var(--hardal),var(--hardal)) 0 100%/100% 18px no-repeat;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
