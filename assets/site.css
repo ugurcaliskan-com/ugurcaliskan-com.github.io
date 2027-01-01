@@ -224,3 +224,11 @@ img{max-width:100%;height:auto;display:block}
 .cizim .b{font:700 36px 'Barlow Condensed',sans-serif}
 .metin li+li{margin-top:.4em}.metin td:nth-child(-n+3){white-space:nowrap}.metin table{margin:1.4em 0;font-size:17px;line-height:1.45}.metin table,.metin th{background:var(--kagit)}.metin td{vertical-align:top;min-width:0}.metin td:last-child{min-width:230px}
 /* telefonda tablo */@media(max-width:600px){.metin table{font-size:15px}.metin td,.metin th{padding:6px 7px}.metin td:last-child{min-width:120px}}
+
+.kareler-bolum{padding-bottom:88px}.kareler{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;margin-top:52px;max-width:960px}
+.kareler .foto{padding:12px 12px 10px;transition:transform .25s}.kareler .foto::before{width:84px;left:calc(50% - 42px);height:28px}
+.kareler img{display:block;height:auto}.kareler figcaption{line-height:1.25}
+.kareler .foto:nth-child(1){transform:rotate(-2deg)}.kareler .foto:nth-child(2){transform:rotate(1.4deg)}.kareler .foto:nth-child(3){transform:rotate(-1.2deg)}
+@media(hover:hover){.kareler .foto:hover{transform:rotate(0) scale(1.03)}}
+@media(max-width:600px){.kareler{grid-template-columns:1fr 1fr;gap:36px 16px}.kareler .foto:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}.kareler .foto{padding:8px 8px 8px}.kareler figcaption{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.kareler .foto{transition:none}}

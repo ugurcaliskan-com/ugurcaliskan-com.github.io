@@ -80,8 +80,13 @@ yaz('/', 'Uğur Çalışkan | Gıda mühendisi, Ar-Ge ve sürekli iyileştirme',
 
 # hakkımda
 h = md((K/'icerik/hakkimda.md').read_text()).replace('iletisim@ugurcaliskan.com', '<a href="mailto:iletisim@ugurcaliskan.com">iletisim@ugurcaliskan.com</a>')
+KARELER = [('apple-pie-2022', 'İlk apple pie, 2022', 'Uğur Çalışkan maske ve önlükle büyük bir kasede hamur yoğuruyor, yanında soyulmuş elmalar var'),
+    ('tarla-2023', 'Ürünün geldiği yer, 2023', 'Uğur Çalışkan biçilmiş buğday tarlasında kollarını iki yana açmış'),
+    ('elma-2024', 'Girdi kalite kontrol, 2024', 'Uğur Çalışkan bonesiyle yeni gelen elmadan ısırık alıyor')]
+kareler = '<section class="ic kareler-bolum"><h2 class="basl">Arşivden</h2><div class="kareler">' + ''.join(
+    f'<figure class="foto"><img src="/assets/img/kare-{d}.jpg" srcset="/assets/img/kare-{d}.webp 480w, /assets/img/kare-{d}.jpg 800w" sizes="(max-width:600px) 42vw, 250px" width="800" height="880" loading="lazy" alt="{a}"><figcaption>{y}</figcaption></figure>' for d, y, a in KARELER) + '</div></section>'
 yaz('/hakkimda/', 'Hakkımda | Uğur Çalışkan', 'Beyaz eşyadan konserveye, çikolatadan baklagile: gıda mühendisi Uğur Çalışkan kimdir, ne yazar, neyi merak eder?',
-    f'<div class="ic sayfa iki"><div class="metin">{h}</div><figure class="foto"><img src="/assets/img/ugur-caliskan-mikroskop.jpg" srcset="/assets/img/ugur-caliskan-mikroskop-480.webp 480w, /assets/img/ugur-caliskan-mikroskop.webp 900w" sizes="288px" width="900" height="900" alt="Uğur Çalışkan beyaz önlükle üniversite laboratuvarında mikroskoba bakıyor"><figcaption>Üniversite laboratuvarı, 2022</figcaption></figure></div>',
+    f'<div class="ic sayfa iki"><div class="metin">{h}</div><figure class="foto"><img src="/assets/img/ugur-caliskan-mikroskop.jpg" srcset="/assets/img/ugur-caliskan-mikroskop-480.webp 480w, /assets/img/ugur-caliskan-mikroskop.webp 900w" sizes="288px" width="900" height="900" alt="Uğur Çalışkan beyaz önlükle üniversite laboratuvarında mikroskoba bakıyor"><figcaption>Üniversite laboratuvarı, 2022</figcaption></figure></div>' + kareler,
     {'@type': 'ProfilePage', 'url': A + '/hakkimda/', 'mainEntity': kisi})
 
 # özgeçmiş
