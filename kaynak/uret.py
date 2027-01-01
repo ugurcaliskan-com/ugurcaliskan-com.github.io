@@ -18,7 +18,7 @@ A = ayar['adres']
 ozel_cv = Path(ayar.get('cv_dosyasi') or K/'icerik/ozgecmis.html')
 cv_var = ayar['ozgecmis_yayinda']
 menu = [('Yazılar', '/yazilar/'), ('Hakkımda', '/hakkimda/')] + ([('Özgeçmiş', '/ozgecmis/')] if cv_var else [])
-surum = hashlib.md5((K.parent/'assets/site.css').read_bytes() + (K.parent/'assets/site.js').read_bytes()).hexdigest()[:8]
+surum = hashlib.md5((K.parent/'assets/site.css').read_bytes() + (K.parent/'assets/site.js').read_bytes() + (K.parent/'assets/koli.js').read_bytes()).hexdigest()[:8]
 yollar = []
 kisi = {'@type': 'Person', '@id': A + '/#ugur', 'name': 'Uğur Çalışkan', 'url': A + '/', 'jobTitle': 'Gıda Mühendisi',
         'image': A + '/assets/img/ugur-caliskan.jpg', 'email': 'mailto:iletisim@ugurcaliskan.com',
@@ -56,11 +56,15 @@ def koli(y, seviye='h3'):
     b = escape(y['baslik'], False)
     if 'yol' in y: b = f'<a href="{y["yol"]}">{b}</a>'
     t = y.get('t') or dt.date.fromisoformat(y['tarih'])
-    return (f'<article class="koli"><div class="kagit"><p class="{sinif[y["tur"]]}"><span>{y["tur"]}</span><time datetime="{t}">{gun(t)}</time></p>'
-            f'<{seviye}>{b}</{seviye}><p>{escape(y["ozet"], False)}</p></div><p class="el">{escape(y.get("not", ""), False)}</p></article>')
+    not_ = f'<p class="not">{escape(y["not"], False)}</p>' if y.get('not') else ''
+    return (f'<article class="koli"><i class="kapak"></i><i class="kapak sag"></i>{not_}<div class="kutu"><div class="kagit"><p class="{sinif[y["tur"]]}"><span>{y["tur"]}</span><time datetime="{t}">{gun(t)}</time></p>'
+            f'<{seviye}>{b}</{seviye}><p>{escape(y["ozet"], False)}</p></div></div></article>')
 yayinda = {y['baslik'] for y in yazilar}
 sirada = [s for s in json.loads((K/'icerik/siradaki.json').read_text()) if s['baslik'] not in yayinda]
 def koliler(l): return '<div class="koliler">' + ''.join(koli(y) for y in l) + '</div>'
+
+def konus(y):
+    return f'<p class="konus"><a href="{escape(y["linkedin"])}">Bu yazıyı LinkedIn’de konuşalım</a></p>' if y.get('linkedin') else ''
 
 # ana sayfa
 muhur = ''
@@ -93,7 +97,7 @@ if sirada: g += ('<h2 class="basl" style="margin-top:64px">Sırada</h2>' if yazi
 yaz('/yazilar/', 'Yazılar | Uğur Çalışkan', 'Açık veriyle gıda analizleri, fabrikadan hikâyeler ve küçük araçlar üzerine yazılar.', f'<div class="ic sayfa">{g}</div>')
 for y in yazilar:
     yaz(y['yol'], f"{y['baslik']} | Uğur Çalışkan", y['ozet'],
-        f'<article class="ic sayfa"><p class="tarih">{y["tur"]} · <time datetime="{y["t"]}">{gun(y["t"], True)}</time></p><h1>{escape(y["baslik"], False)}</h1><div class="metin">{y["metin"]}</div></article>',
+        f'<article class="ic sayfa"><p class="tarih">{y["tur"]} · <time datetime="{y["t"]}">{gun(y["t"], True)}</time></p><h1>{escape(y["baslik"], False)}</h1><div class="metin">{y["metin"]}{konus(y)}</div></article>',
         {'@type': 'BlogPosting', 'headline': y['baslik'], 'description': y['ozet'], 'datePublished': y['tarih'], 'inLanguage': 'tr', 'mainEntityOfPage': A + y['yol'],
          'image': A + y.get('gorsel', '/assets/img/paylasim.png'), 'author': kisi}, tarih=y['tarih'], yazi=True, gorsel=y.get('gorsel'))
 
