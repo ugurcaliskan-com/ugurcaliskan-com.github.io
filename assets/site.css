@@ -221,3 +221,6 @@ img{max-width:100%;height:auto;display:block}
 .cizim .s{font:400 22px Barlow,sans-serif}.cizim .e{font-weight:700;font-size:25px}.cizim .c{font:400 29px Kalam,cursive}.cizim .q{font:700 40px 'Barlow Condensed',sans-serif}
 .metin>p:first-child{margin-top:0}
 .koli:only-child{max-width:440px}
+.cizim .b{font:700 36px 'Barlow Condensed',sans-serif}
+.metin li+li{margin-top:.4em}.metin td:nth-child(-n+3){white-space:nowrap}.metin table{margin:1.4em 0;font-size:17px;line-height:1.45}.metin table,.metin th{background:var(--kagit)}.metin td{vertical-align:top;min-width:0}.metin td:last-child{min-width:230px}
+/* telefonda tablo */@media(max-width:600px){.metin table{font-size:15px}.metin td,.metin th{padding:6px 7px}.metin td:last-child{min-width:120px}}
