@@ -195,10 +195,25 @@ img{max-width:100%;height:auto;display:block}
 @media(max-width:600px){.muhur{left:auto;right:-12px;bottom:auto;top:-46px}.portre{margin-top:16px}}
 @media(min-width:601px){.is{grid-template-columns:230px 1fr}}
 /* başlık altı: şerit metre */
-.cv h2{border:0;padding-bottom:26px;margin-bottom:14px;background:
+.cv h2{border:0;padding-bottom:0;margin-bottom:14px}
+.cv h2::after{content:"";display:block;height:18px;margin-top:8px;background:
  linear-gradient(var(--komur),var(--komur)) 0 100%/100% 2px no-repeat,
  repeating-linear-gradient(90deg,var(--komur) 0 2px,transparent 2px 50px) 0 calc(100% - 2px)/100% 13px no-repeat,
  repeating-linear-gradient(90deg,var(--komur) 0 1px,transparent 1px 10px) 0 calc(100% - 2px)/100% 7px no-repeat,
- linear-gradient(var(--hardal),var(--hardal)) 0 100%/100% 18px no-repeat;
- -webkit-print-color-adjust:exact;print-color-adjust:exact}
+ var(--hardal);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .koliler{padding-bottom:0}.bant .koliler{align-items:stretch}
+/* ufak hareketler */
+.soru svg{overflow:visible;transform-origin:50% 0;pointer-events:none}
+.soru h2,.soru p,.soru a{position:relative}
+@media screen and (prefers-reduced-motion:no-preference){
+.cv h2.bekle::after{clip-path:inset(0 100% 0 0)}
+.cv h2.oyna::after{animation:metre 1.1s cubic-bezier(.2,.7,.3,1) both}
+.soru.oyna svg{animation:sallan 7s ease-in-out both}
+.soru.oyna .isik{animation:elektrik 2.6s linear both}
+.muhur{animation:damga .5s .6s cubic-bezier(.3,0,.3,1) backwards}
+}
+@keyframes metre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sallan{0%,100%{transform:rotate(0)}8%{transform:rotate(7deg)}22%{transform:rotate(-5.5deg)}37%{transform:rotate(4deg)}52%{transform:rotate(-2.7deg)}67%{transform:rotate(1.6deg)}82%{transform:rotate(-.7deg)}}
+@keyframes elektrik{0%,22%{opacity:1}25%,44%{opacity:.08}47%,64%{opacity:.9}67%,84%{opacity:.08}92%,100%{opacity:1}}
+@keyframes damga{0%{opacity:0;transform:rotate(-24deg) scale(1.9)}60%{opacity:1;transform:rotate(-10deg) scale(.93)}100%{transform:rotate(-10deg) scale(1)}}
+.ust,.koyu{overflow-x:clip}
